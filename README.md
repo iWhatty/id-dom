@@ -2,7 +2,8 @@
 
 [![npm](https://badgen.net/npm/v/id-dom)](https://www.npmjs.com/package/id-dom)
 [![downloads](https://badgen.net/npm/dm/id-dom)](https://www.npmjs.com/package/id-dom)
-[![license](https://badgen.net/static/license/AGPL-3.0%20%2B%20terms/blue)](https://github.com/iWhatty/id-dom/blob/main/LICENSE)
+[![bundle size](https://deno.bundlejs.com/?q=id-dom&badge)](https://bundlejs.com/?q=id-dom)
+[![license: source-available](https://badgen.net/static/license/source-available/blue)](https://github.com/iWhatty/id-dom/blob/main/LICENSE)
 [![stars](https://badgen.net/github/stars/iWhatty/id-dom)](https://github.com/iWhatty/id-dom)
 [![types](https://badgen.net/npm/types/id-dom)](https://www.npmjs.com/package/id-dom)
 
@@ -471,4 +472,7 @@ Modern browsers supporting:
 
 ## License
 
-Licensed under AGPL-3.0 with WATT3D Additional Terms. See [LICENSE](./LICENSE) and [ADDITIONAL_TERMS.md](./ADDITIONAL_TERMS.md). Commercial AI/model-training use requires compliance with those terms or a separate WATT3D license. © WATT3D.
+Source-available under the WATT3D Source License (AGPL-3.0 with Additional Terms).
+See [LICENSE](https://github.com/iWhatty/id-dom/blob/main/LICENSE) and
+[ADDITIONAL_TERMS.md](https://github.com/iWhatty/id-dom/blob/main/ADDITIONAL_TERMS.md)
+for the full terms. © WATT3D.
