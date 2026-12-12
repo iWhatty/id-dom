@@ -256,8 +256,17 @@ function getById(root, id) {
     if (hasGetElementById(root)) return root.getElementById(id)
 
     if (hasQuerySelector(root)) {
+        // CSS replaces NUL and unpaired surrogates with U+FFFD. Such IDs
+        // can still be assigned through the DOM, so compare them directly.
+        if (/[\0\uD800-\uDFFF]/u.test(id)) {
+            if (typeof root.querySelectorAll !== 'function') return null
+            for (const candidate of root.querySelectorAll('[id]')) {
+                if (candidate.getAttribute('id') === id) return candidate
+            }
+            return null
+        }
         const el = root.querySelector(`[id="${quoteAttr(id)}"]`)
-        return isElementNode(el) ? el : null
+        return isElementNode(el) && el.getAttribute('id') === id ? el : null
     }
 
     return null

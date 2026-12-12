@@ -58,6 +58,24 @@ describe.each(builds)('dist/%s', (_file, load) => {
     expect(() => m.byId('panel', HTMLDivElement, { mode: 'nul' })).toThrow(/invalid mode 'nul'/)
   })
 
+  it('preserves exact IDs that CSS would replace inside an Element root', async () => {
+    const m = await load()
+    const root = document.querySelector('main')
+    const similar = document.createElement('div')
+    similar.id = 'x\uFFFDy'
+    root.append(similar)
+    for (const id of ['x\0y', 'x\uD800y', 'x\uDC00y']) {
+      expect(m.tag.opt(id, 'div', { root })).toBeNull()
+      expect(m.tag.opt(id, 'div')).toBeNull()
+      const match = document.createElement('div')
+      match.id = id
+      root.append(match)
+      expect(m.tag(id, 'div', { root })).toBe(match)
+      expect(m.tag(id, 'div')).toBe(match)
+      expect(m.tag(similar.id, 'div', { root })).toBe(similar)
+    }
+  })
+
   it('scopes to a ShadowRoot and an Element root', async () => {
     const m = await load()
     const host = document.createElement('div')
