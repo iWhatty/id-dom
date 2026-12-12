@@ -2,7 +2,7 @@
 
 What changed for people using the package, per release. Entries before 0.0.6 were reconstructed from git history.
 
-## Unreleased
+## 0.2.1 - 2026-12-12
 
 - An element lookup now distinguishes IDs containing NUL or unpaired surrogates from IDs containing the replacement character.
 - Lookups from an element root now find ids such as `1a`, `a.b` and `a:b` in DOM implementations whose selector engine mishandles CSS escapes.
